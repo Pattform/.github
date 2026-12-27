@@ -105,6 +105,35 @@
       "enabled": false
     },
     {
+      "description": "TypeScript 7 waits for the ecosystem: typescript-eslint and @pulumi/pulumi still cap their typescript peer below 7 (Dec 2026), so every TS 7 PR fails its lockfile update. Lift this once both support 7.",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<7"
+    },
+    {
+      "description": "Capacitor majors and the Android toolchain they need (AGP, Gradle wrapper under src-capacitor/android) move together in one PR: each official plugin's new major needs the matching @capacitor/core, so separate PRs can't resolve. The PR checks only build the web app, so test this one natively before merging.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "matchPackageNames": [
+        "@capacitor/**"
+      ],
+      "groupName": "Capacitor native major",
+      "groupSlug": "capacitor-native-major"
+    },
+    {
+      "description": "See the rule above: Android build files under src-capacitor join the Capacitor native group",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "matchFileNames": [
+        "src-capacitor/android/**"
+      ],
+      "groupName": "Capacitor native major",
+      "groupSlug": "capacitor-native-major"
+    },
+    {
       "description": "One PR per repo for every minor and patch update: each PR runs the repo's CI, so grouping saves Actions minutes. Last on purpose, so it overrides the built-in monorepo groups for non-majors (majors keep them: parts of a monorepo must move together). Capabilities keep their own group, and majors stay one PR each.",
       "matchUpdateTypes": [
         "minor",
